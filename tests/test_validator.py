@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# The only outside address the README may link to, besides the companion repos.
+OWNER_PAGE = "https://executionleader.com/call-and-text-log/?utm_source=github"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import validate  # noqa: E402
@@ -315,6 +317,9 @@ class ThisRepoTests(unittest.TestCase):
             if path.suffix in {".md", ".json"}:
                 base = validate.base_url(ROOT)
                 rest = text.replace(base, "") if base else text
+                if path == ROOT / "README.md":
+                    self.assertEqual(rest.count(OWNER_PAGE), 1, "the one allowed outside link")
+                    rest = rest.replace(OWNER_PAGE, "")
                 self.assertNotIn("://", rest, path.name)
 
     def test_cli_exit_codes(self):

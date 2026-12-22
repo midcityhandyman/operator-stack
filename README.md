@@ -35,7 +35,7 @@ steps (the full capture is [demo/output.txt](demo/output.txt)):
 ```text
 1. This repo
 ------------
-  OK files=7 links=31 anchors=12 external=42 mermaid=7 repos=41 issues=0
+  OK files=7 links=31 anchors=12 external=43 mermaid=7 repos=41 issues=0
 
 2. Throwaway tree with seven planted faults
 -------------------------------------------
@@ -203,6 +203,8 @@ Everything described here is drawn from systems that run two small service
 companies day to day: one operator, a handful of field crews and office tasks,
 and agents doing intake, follow up, scheduling support and record keeping. The
 write-up is the design with every real name, number and record removed.
+
+[A real example from my own company: how the call and text database works.](https://executionleader.com/call-and-text-log/?utm_source=github)
 
 ## Limitations
 
