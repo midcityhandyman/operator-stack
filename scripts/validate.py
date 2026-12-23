@@ -379,7 +379,8 @@ def validate(root: Path, siblings=None) -> Report:
                     if not dest.exists():
                         add(no, "link-missing", f"link target does not exist: {target}")
                         continue
-                    linked.add(dest)
+                    if dest != p:
+                        linked.add(dest)
                 else:
                     dest = p
                 if frag:
